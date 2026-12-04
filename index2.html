@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>青旅拾頁 TenPages Travel｜翻一頁時光，走一頁臺中！</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF6F0;--card:#fff;--tx:#3D2B1F;--mut:#6b5646;--pri:#8C5A3C;--onpri:#fff;--bd:#E6DCD1;--soft:#F3ECE2;--ok:#3f6b3e;--warn:#A44A3F;--acc:#D4A373;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1712;--card:#2a2019;--tx:#f3e9dd;--mut:#c9b8a6;--pri:#D4A373;--onpri:#2a1a0e;--bd:#4a3a2e;--soft:#33271e;--ok:#8fbf8e;--warn:#e8948a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1f1712;--card:#2a2019;--tx:#f3e9dd;--mut:#c9b8a6;--pri:#D4A373;--onpri:#2a1a0e;--bd:#4a3a2e;--soft:#33271e;--ok:#8fbf8e;--warn:#e8948a;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.35;margin:0 0 .5em}
+a{color:inherit}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+section{padding:56px 0}
+.alt{background:var(--soft);border-block:1px solid var(--bd)}
+.eyebrow{color:var(--pri);font-size:13px;font-weight:700;letter-spacing:.12em}
+.sub{color:var(--mut)}
+.btn{display:inline-block;border:0;border-radius:99px;padding:12px 26px;background:var(--pri);color:var(--onpri);font:700 16px "Noto Sans TC",sans-serif;text-decoration:none;cursor:pointer}
+.btn.o{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--bd)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px "Noto Serif TC",serif}
+.brand small{display:block;font:11px "Noto Sans TC";color:var(--pri);letter-spacing:.12em}
+nav{display:flex;gap:18px;font-size:14px;font-weight:700;overflow-x:auto}
+nav a{text-decoration:none;white-space:nowrap}
+.note{background:var(--warn);color:#fff;text-align:center;font-size:13px;padding:6px 12px}
+.hero{display:grid;gap:28px;align-items:center}
+@media(min-width:800px){.hero{grid-template-columns:1.1fr 1fr}}
+h1{font-size:clamp(32px,6vw,52px)}
+h1 em{font-style:normal;color:var(--pri)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px 12px;font-size:14px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px}
+.g2{display:grid;gap:14px}
+@media(min-width:700px){.g2{grid-template-columns:1fr 1fr}}
+
+/* 照片滑動輪播樣式 */
+.slider-card{padding:14px;overflow:hidden}
+.slider-wrap{position:relative;border-radius:14px;overflow:hidden;background:var(--soft)}
+.slider-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
+.slider-track::-webkit-scrollbar{display:none}
+.slider-track:active{cursor:grabbing}
+.slide{flex:0 0 100%;width:100%;scroll-snap-align:start;position:relative}
+.slide img{width:100%;height:320px;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+.slide-cap{position:absolute;inset:auto 0 0;padding:28px 16px 14px;background:linear-gradient(transparent,rgba(30,18,10,.82));color:#fff}
+.slide-cap b{display:block;font-family:"Noto Serif TC",serif;font-size:17px}
+.slide-cap span{font-size:13px;opacity:.9}
+.nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#3D2B1F;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:2}
+.nav-btn:hover{background:#fff}
+.nav-prev{left:10px}
+.nav-next{right:10px}
+.slider-bar{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding:0 4px}
+.dots{display:flex;gap:6px}
+.dot{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:var(--bd);cursor:pointer;transition:.2s}
+.dot.on{width:22px;background:var(--pri)}
+.swipe-hint{font-size:12px;color:var(--mut)}
+
+.tl{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:12px}
+@media(min-width:700px){.tl{grid-template-columns:1fr 1fr}}
+.tl li{display:flex;gap:14px;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px}
+.tm{flex:none;background:var(--pri);color:var(--onpri);border-radius:10px;padding:2px 10px;height:fit-content;font-weight:700;text-align:center;font-size:14px}
+.tl h3{font-size:17px;margin:0}
+.tl p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.rain{border:2px dashed var(--acc);border-radius:20px;padding:20px;background:var(--card)}
+.ss{display:grid;gap:10px;margin-bottom:24px}
+.s{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;text-align:left;width:100%;background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:16px;padding:14px;font:inherit;cursor:pointer}
+.s[aria-pressed="true"]{border-color:var(--pri);background:var(--soft)}
+.s b{font-family:"Noto Serif TC",serif}
+.tag{border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700;color:#fff}
+.t-ok{background:#3f6b3e}.t-w{background:#A44A3F}.t-c{background:#8C5A3C}
+.tk{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:14px;border-bottom:1px solid var(--bd)}
+.tk[hidden]{display:none}
+.old{text-decoration:line-through;color:var(--mut);font-size:13px;display:block}
+.q{display:flex;gap:8px;align-items:center}
+.q button{width:36px;height:36px;border-radius:10px;border:1px solid var(--bd);background:var(--soft);color:var(--tx);font-size:18px;cursor:pointer}
+.q button:last-child{background:var(--pri);color:var(--onpri);border:0}
+.sum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;background:var(--soft);border-radius:14px;padding:14px;margin-top:14px;font-weight:700}
+.sum span:last-child{color:var(--pri);font:700 24px "Noto Serif TC",serif}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+input[type=text],input[type=tel],input[type=email],input[type=date],textarea{width:100%;padding:11px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit}
+.diet{display:flex;flex-wrap:wrap;gap:8px}
+.diet label,.agree{display:flex;gap:6px;align-items:center;font-weight:400;margin:0;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:6px 12px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px}
+summary{padding:14px 18px;font-weight:700;cursor:pointer}
+details p{margin:0;padding:0 18px 14px;color:var(--mut);font-size:15px}
+footer{background:#3D2B1F;color:#FAF6F0;padding:40px 0 28px;font-size:14px}
+footer a{color:#D4A373}
+footer h3{color:#D4A373}
+.ft{display:grid;gap:24px}
+@media(min-width:700px){.ft{grid-template-columns:1fr 1fr}}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+#md.on{display:flex}
+#md .card{max-width:420px;width:100%;max-height:90vh;overflow:auto;text-align:center}
+.rc{text-align:left;font-size:14px;background:var(--soft);border-radius:12px;padding:12px;margin:12px 0}
+.err{color:var(--warn);font-size:13px;min-height:1em}
+</style>
+</head>
+<body id="top">
+<header><div class="w">
+<a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M56 10L8 30L25 36Z" fill="#D4A373" stroke="#8C5A3C" stroke-width="3" stroke-linejoin="round"/><path d="M56 10L25 36L28 52L36 41M56 10L44 48L25 36" stroke="#8C5A3C" stroke-width="3" stroke-linejoin="round"/></svg><span>青旅拾頁<small>TENPAGES TRAVEL</small></span></a>
+<nav aria-label="主選單"><a href="#itinerary">行程詳情</a><a href="#about">關於我們</a><a href="#booking">立即報名</a><a href="#faq">QA</a><a href="#contact">聯絡資訊</a></nav>
+</div></header>
+<div class="note">本網站為中原大學 115-1 企業概論課程模擬企劃，非實際營運與販售，請勿填寫真實個資。</div>
+
+<section><div class="w hero">
+<div>
+<p class="eyebrow">適合企業團建與朋友同遊的臺中一日遊</p>
+<h1>翻一頁時光，<br>走一頁<em>臺中！</em></h1>
+<p class="sub"><b>讓每一次出發，都成為值得珍藏的一頁。</b><br>結合木工 DIY、在地桌菜與臺中老街區，全程專車接送，並備有雨天替代行程。</p>
+<div class="chips"><span class="chip">🚌 中原大學出發・08:30–19:30</span><span class="chip">🏢 企業包團 NT$1,799/人</span><span class="chip">🎒 散客 NT$1,999/人</span></div>
+<a class="btn" href="#booking">選擇梯次・線上報名</a> <a class="btn o" href="#itinerary">看完整行程</a>
+</div>
+
+<div class="card slider-card">
+  <div class="slider-wrap">
+    <button type="button" class="nav-btn nav-prev" onclick="moveSlide(-1)" aria-label="上一張照片">‹</button>
+    <div class="slider-track" id="track">
+      <div class="slide">
+        <img src="carpenter.jpg" alt="木匠兄妹木工房">
+        <div class="slide-cap"><b>🪚 11:00 木匠兄妹木工房</b><span>職人木工 DIY，親手做出專屬作品</span></div>
+      </div>
+      <div class="slide">
+        <img src="cuomi.jpg" alt="厝秘功夫菜">
+        <div class="slide-cap"><b>🍲 13:15 厝秘功夫菜</b><span>在地台式功夫團餐，可登記素食與禁忌</span></div>
+      </div>
+      <div class="slide">
+        <img src="shenji.jpg" alt="審計新村">
+        <div class="slide-cap"><b>🏛️ 14:50 審計新村</b><span>老宿舍改造文創聚落，逛市集拍美照</span></div>
+      </div>
+      <div class="slide">
+        <img src="miyahara.jpg" alt="宮原眼科">
+        <div class="slide-cap"><b>🍨 16:05 宮原眼科</b><span>紅磚歷史建築與挑高書櫃空間</span></div>
+      </div>
+    </div>
+    <button type="button" class="nav-btn nav-next" onclick="moveSlide(1)" aria-label="下一張照片">›</button>
+  </div>
+  <div class="slider-bar">
+    <div class="dots" id="dots"></div>
+    <span class="swipe-hint">👈 左右滑動看景點（1 / 4）</span>
+  </div>
+</div>
+
+</div></section>
+
+<section id="itinerary" class="alt"><div class="w">
+<p class="eyebrow">PRODUCT｜產品介紹</p>
+<h2>一日行程時間軸</h2>
+<p class="sub">團費含遊覽車、木工 DIY、功夫菜午餐與 200 萬旅遊平安險。</p>
+<ol class="tl">
+<li><span class="tm">08:30</span><div><h3>中原大學集合出發</h3><p>專車南下臺中，全程隨團服務。</p></div></li>
+<li><span class="tm">11:00</span><div><h3>木匠兄妹木工房</h3><p>職人木工 DIY，親手做出專屬作品。</p></div></li>
+<li><span class="tm">13:15</span><div><h3>厝秘功夫菜午餐</h3><p>台式功夫團餐，可登記素食與飲食禁忌。</p></div></li>
+<li><span class="tm">14:50</span><div><h3>審計新村</h3><p>原臺灣省政府審計處員工宿舍改造，可逛市集、拍團體照。</p></div></li>
+<li><span class="tm">16:05</span><div><h3>宮原眼科</h3><p>紅磚歷史建築與挑高書櫃空間，自由品嚐冰淇淋。</p></div></li>
+<li><span class="tm">16:45</span><div><h3>一福堂老店</h3><p>臺中傳統糕餅老店，可選購伴手禮（自由消費）。</p></div></li>
+<li><span class="tm">17:10</span><div><h3>忠孝路觀光夜市</h3><p>自由探索小吃，晚餐自理；17:40 集合上車。</p></div></li>
+<li><span class="tm">19:30</span><div><h3>平安返回中原大學</h3><p>搭乘專車返回，結束一日行程。</p></div></li></ol>
+<div class="rain"><b>☔ 雨天備案</b>
+<p class="sub" style="margin:6px 0 0">木工與午餐為室內，照常進行；下午改去室內的宮原眼科與一福堂，傍晚改在室內「溫叨古早味料理」團餐（雨備晚餐每位另收 <b>NT$300</b>）。是否啟動雨備，由主辦方於出發前一天 20:00 與當天 07:30 依氣象預報通知；遇政府公告停班停課則延期或全額退費。</p></div>
+</div></section>
+
+<section id="about"><div class="w">
+<div class="card" style="margin-bottom:36px"><p class="eyebrow">ABOUT｜關於我們</p>
+<h2>關於青旅拾頁</h2>
+<p class="sub">「青旅拾頁」是中原大學企業概論第一組的課堂企劃。我們先進行了 160 份問卷調查，結果顯示行程太緊湊與車程太長（各 56.9%）是常見困擾，也有 66.9% 的人期待藉由旅遊放鬆。因此本行程控制景點數量，並保留自由活動時間。</p></div>
+<p class="eyebrow">活動重點｜出發前先看</p>
+<div class="g2">
+<div class="card"><h3>行程特色</h3><p class="sub" style="margin:0">木工 DIY、臺中老街區與在地美食一次體驗，全程專車接送，下雨也有室內替代行程。</p></div>
+<div class="card"><h3>團費方案</h3><p class="sub" style="margin:0">企業團客 NT$1,799／人（30–35 人包團）；一般散客 NT$1,999／人（1 人即可報名，滿 25 人成團）。團體人數不足時，經團體窗口同意，可能開放散客一起併團。</p></div>
+<div class="card"><h3>如何報名</h3><p class="sub" style="margin:0">個人與朋友可直接在本頁線上報名；公司、學校、社團請由一位代表統一預約。有疑問也可以透過 Instagram 或 LINE 詢問。</p></div>
+<div class="card"><h3>優惠與最新消息</h3><p class="sub" style="margin:0">期間限定提供早鳥與多人同行優惠，各梯次的剩餘席次與木工 DIY 體驗影片，會公布在官方 Instagram。</p></div>
+</div></div></section>
+
+<section id="booking" class="alt"><div class="w" style="max-width:820px">
+<p class="eyebrow">如何購買｜線上報名</p>
+<h2>① 選擇出發梯次</h2>
+<div class="ss" id="ss"></div>
+<h2>② 選擇票種與人數</h2>
+<div class="card" style="padding:0">
+<div class="tk" data-t="c"><div><span class="tag t-c">30–35 人包團價</span><br><b>企業團客票</b><br><small class="sub">公司、學校、社團由代表統一預約</small></div><div><span class="old">NT$1,999</span><b>NT$1,799</b></div><div class="q"><button type="button" onclick="qty('c',-1)" aria-label="減少企業票">−</button><b id="qc" aria-live="polite">0</b><button type="button" onclick="qty('c',1)" aria-label="增加企業票">+</button></div></div>
+<div class="tk" data-t="i" style="border:0"><div><span class="tag t-ok">1 人即可報名</span><br><b>一般散客票</b><br><small class="sub">個人、朋友、學生，滿 25 人成團</small></div><div><b>NT$1,999</b></div><div class="q"><button type="button" onclick="qty('i',-1)" aria-label="減少散客票">−</button><b id="qi" aria-live="polite">1</b><button type="button" onclick="qty('i',1)" aria-label="增加散客票">+</button></div></div>
+</div>
+<div class="sum"><span id="st">一般散客票 × 1 人</span><span>NT$ <span id="tot" style="font:inherit;color:inherit">1,999</span></span></div>
+<h2 style="margin-top:32px">③ 填寫報名資料</h2>
+<form class="card" id="f" novalidate>
+<p class="sub" style="margin:0;font-size:14px">身分證字號與生日僅供旅平險投保。這是課堂模擬，請填虛構資料（例如 A123456789）。</p>
+<label for="n">姓名（代表人）*</label><input type="text" id="n" required autocomplete="off">
+<label for="o">單位 / 公司 / 學校（選填）</label><input type="text" id="o">
+<label for="id">身分證字號 *</label><input type="text" id="id" maxlength="10" placeholder="A123456789" autocomplete="off">
+<label for="b">出生年月日 *</label><input type="date" id="b" value="2000-01-01">
+<label for="p">聯絡電話 *</label><input type="tel" id="p" placeholder="多人報名填主要聯絡人即可">
+<label for="e">Email *</label><input type="email" id="e" placeholder="example@gmail.com">
+<label>飲食禁忌 *</label><div class="diet"><label><input type="checkbox" name="d" value="一般葷食" checked>一般葷食</label><label><input type="checkbox" name="d" value="全素/蛋奶素">全素／蛋奶素</label><label><input type="checkbox" name="d" value="不吃牛">不吃牛</label><label><input type="checkbox" name="d" value="不吃海鮮">不吃海鮮</label><label><input type="checkbox" name="d" value="其他">其他（寫在備註）</label></div>
+<label for="m">備註（同行者、客製日期等，選填）</label><textarea id="m" rows="3"></textarea>
+<label class="agree" style="margin-top:16px"><input type="checkbox" id="ag">我了解本站為課程模擬，資料不會被儲存或寄出，也同意以虛構資料報名。</label>
+<p class="err" id="er" role="alert"></p>
+<button class="btn" type="submit" style="width:100%">送出報名</button>
+</form>
+</div></section>
+
+<section id="faq"><div class="w" style="max-width:820px">
+<p class="eyebrow">FAQ</p><h2>常見問題 QA</h2>
+<details><summary>Q1 團費包含什麼？有隱藏費用嗎？</summary><p>含：遊覽車往返、木工 DIY、厝秘功夫菜午餐、200 萬旅平險、隨團服務。不含：審計新村、宮原眼科、一福堂的個人消費與夜市晚餐。雨備晚餐另收 NT$300。</p></details>
+<details><summary>Q2 企業包團與散客價格、併團規則？</summary><p>企業團客 NT$1,799／人（30–35 人）；散客 NT$1,999／人（25–30 人成團，出發前 7 天確認，未成團可改期或全額退費）。團客不足時，經窗口同意開放散客補位（例如 25 位團客＋10 位散客）。</p></details>
+<details><summary>Q3 下雨怎麼辦？</summary><p>木工與午餐室內照常，下午改去宮原眼科與一福堂，傍晚室內團餐（每位另收 NT$300）。未啟動雨備則不收費。</p></details>
+<details><summary>Q4 可以吃素或有飲食禁忌嗎？</summary><p>可以。報名時勾選飲食習慣，我們會提前向午餐餐廳登記個人餐點。</p></details>
+<details><summary>Q5 集合地點與付款、退費方式？</summary><p>出發日 08:30 於中原大學校門口集合，預計 19:30 返回。付款與退費（出發前 7 天以上全額、3–6 天退 50% 等）為模擬規則，實際營運時將依旅行業相關規範另訂。</p></details>
+</div></section>
+
+<footer id="contact"><div class="w">
+<div class="ft"><div><h3>青旅拾頁 TenPages Travel</h3><p>翻一頁時光，走一頁臺中！<br>讓每一次出發，都成為值得珍藏的一頁。</p></div>
+<div><h3>聯絡資訊</h3>
+<p>📸 Instagram：<a href="https://www.instagram.com/tenpages_travel/" target="_blank" rel="noopener noreferrer">@tenpages_travel</a><br>
+🤖 LINE Bot：<a href="https://line.me/R/ti/p/@143wdhxj" target="_blank" rel="noopener noreferrer">@143wdhxj</a> <button type="button" onclick="cp()" style="font:inherit;border-radius:8px;border:0;padding:1px 10px;cursor:pointer" id="cb">複製</button><br>
+✉️ <span id="mail"></span><br>📍 集合：中原大學校門口</p>
+<p style="opacity:.6;margin:24px 0 0">© 2026 青旅拾頁｜115-1 企業概論 第一組・課程模擬企劃，非實際營運</p>
+</div></footer>
+
+<div id="md" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card">
+<div style="font-size:40px">✓</div><h2 id="mt">模擬報名完成</h2>
+<p class="sub" style="margin:0">資料未儲存也未寄出，這是課堂展示用的報名收據。</p>
+<div class="rc" id="rc"></div>
+<a class="btn o" id="ml" href="#" style="display:block;margin-bottom:8px">✉️ 以郵件寄一份副本給主辦方（不含證號）</a>
+<button class="btn" type="button" onclick="document.getElementById('md').classList.remove('on')" style="width:100%">關閉</button>
+</div></div>
+
+<script>
+// 輪播滑動控制
+var track=document.getElementById('track'),dotsWrap=document.getElementById('dots'),hint=document.querySelector('.swipe-hint'),slideIdx=0,totalSlides=4;
+for(var i=0;i<totalSlides;i++){
+  var d=document.createElement('button');d.type='button';d.className='dot'+(i===0?' on':'');
+  d.setAttribute('aria-label','第 '+(i+1)+' 張照片');
+  (function(idx){d.onclick=function(){goSlide(idx)}})(i);
+  dotsWrap.appendChild(d);
+}
+function goSlide(idx){
+  slideIdx=(idx+totalSlides)%totalSlides;
+  track.scrollTo({left:slideIdx*track.clientWidth,behavior:'smooth'});
+  updateDots();
+}
+function moveSlide(step){goSlide(slideIdx+step)}
+function updateDots(){
+  var all=dotsWrap.querySelectorAll('.dot');
+  all.forEach(function(el,k){el.classList.toggle('on',k===slideIdx)});
+  hint.textContent='👈 左右滑動看景點（'+(slideIdx+1)+' / '+totalSlides+'）';
+}
+track.addEventListener('scroll',function(){
+  var idx=Math.round(track.scrollLeft/track.clientWidth);
+  if(idx!==slideIdx&&idx>=0&&idx<totalSlides){slideIdx=idx;updateDots()}
+});
+// 支援電腦滑鼠按住左右拖曳
+var isDown=false,startX=0,scrollStart=0;
+track.addEventListener('mousedown',function(e){isDown=true;startX=e.pageX-track.offsetLeft;scrollStart=track.scrollLeft});
+window.addEventListener('mouseup',function(){isDown=false});
+track.addEventListener('mousemove',function(e){if(!isDown)return;e.preventDefault();var x=e.pageX-track.offsetLeft;track.scrollLeft=scrollStart-(x-startX)*1.5});
+
+// 原有報名與計算邏輯
+var OWNER_EMAIL='qinglushiye@gmail.com';
+var S=[
+{d:'2026/12/19（六）',n:'企業包團／併團梯次',s:'報名中',c:'t-ok',a:['c','i']},
+{d:'2026/12/26（六）',n:'聖誕散客團',s:'剩 8 席',c:'t-w',a:['i']},
+{d:'2027/01/09（六）',n:'企業尾牙春酒包團專場',s:'可客製日期',c:'t-c',a:['c']}];
+var cur=0,Q={c:0,i:1};
+document.getElementById('mail').textContent=OWNER_EMAIL;
+function render(){
+ var h='';S.forEach(function(x,k){h+='<button type="button" class="s" aria-pressed="'+(k==cur)+'" onclick="pick('+k+')"><span><b>'+x.d+'</b> 08:30–19:30 '+x.n+'</span><span class="tag '+x.c+'">'+x.s+'</span></button>'});
+ document.getElementById('ss').innerHTML=h;
+ document.querySelectorAll('.tk').forEach(function(r){r.hidden=S[cur].a.indexOf(r.dataset.t)<0});
+ sum()}
+function pick(k){cur=k;var a=S[k].a;if(a.indexOf('c')<0)Q.c=0;if(a.indexOf('i')<0)Q.i=0;if(!Q.c&&!Q.i)Q[a[0]]=a[0]=='c'?30:1;render();q2()}
+function q2(){document.getElementById('qc').textContent=Q.c;document.getElementById('qi').textContent=Q.i}
+function qty(t,d){Q[t]=Math.max(0,Math.min(100,Q[t]+d));q2();sum()}
+function parts(){var p=[];if(Q.c)p.push('企業團客票 × '+Q.c);if(Q.i)p.push('一般散客票 × '+Q.i);return p.join('＋')||'尚未選擇'}
+function money(){return Q.c*1799+Q.i*1999}
+function sum(){document.getElementById('st').textContent=parts()+'（共 '+(Q.c+Q.i)+' 人）';document.getElementById('tot').textContent=money().toLocaleString()}
+function cp(){var b=document.getElementById('cb');try{navigator.clipboard.writeText('@143wdhxj').then(function(){b.textContent='已複製'})}catch(e){b.textContent='@143wdhxj'}}
+document.getElementById('f').addEventListener('submit',function(ev){
+ ev.preventDefault();var g=function(i){return document.getElementById(i).value.trim()},er=document.getElementById('er');
+ var diet=[].map.call(document.querySelectorAll('input[name=d]:checked'),function(x){return x.value}).join('、');
+ var m='';
+ if(!Q.c&&!Q.i)m='請至少選擇 1 位報名人數。';
+ else if(!g('n'))m='請填寫姓名。';
+ else if(!/^[A-Z][12]\d{8}$/.test(g('id').toUpperCase()))m='身分證字號格式不正確（例：A123456789）。';
+ else if(!g('b'))m='請選擇出生年月日。';
+ else if(!/^[0-9+\-\s]{8,15}$/.test(g('p')))m='請填寫正確的聯絡電話。';
+ else if(!/^\S+@\S+\.\S+$/.test(g('e')))m='請填寫正確的 Email。';
+ else if(!diet)m='請至少勾選一項飲食習慣。';
+ else if(!document.getElementById('ag').checked)m='請勾選模擬報名聲明。';
+ er.textContent=m;if(m)return;
+ var no='TP-'+Math.floor(100000+Math.random()*900000),ss=S[cur].d+' '+S[cur].n;
+ document.getElementById('rc').innerHTML='編號：<b>'+no+'</b><br>梯次：'+ss+'<br>代表人：'+g('n').replace(/</g,'&lt;')+'<br>票種：'+parts()+'<br>飲食：'+diet+'<br>預估總額：<b>NT$ '+money().toLocaleString()+'</b>';
+ var body='訂單編號：'+no+'\n梯次：'+ss+'\n票種：'+parts()+'\n總額：NT$ '+money().toLocaleString()+'\n代表人：'+g('n')+'\n電話：'+g('p')+'\n飲食：'+diet;
+ document.getElementById('ml').href='mailto:'+OWNER_EMAIL+'?subject='+encodeURIComponent('【青旅拾頁模擬報名】'+g('n')+' '+no)+'&body='+encodeURIComponent(body);
+ document.getElementById('md').classList.add('on');document.getElementById('f').reset();document.getElementById('b').value='2000-01-01'});
+render();
+</script>
+</body>
+</html>
